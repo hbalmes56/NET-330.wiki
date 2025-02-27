@@ -13,46 +13,24 @@
 
  - Run the following commands on Router 1...
 
-**Router>enable**
-**Router#configure terminal**
-**Router(config)#hostname R1**
-**R1(config)#interface fastethernet 0/0**
-**R1(config-if)#ip address 10.0.0.1 255.0.0.0**
-**R1(config-if)#no shutdown**
-**R1(config-if)#exit**
-**R1(config)#interface serial 0/0/0**
-**R1(config-if)#ip address 20.0.0.2 255.0.0.0**
-**R1(config-if)#no shutdown**
-**R1(config-if)#exit**
+![image](https://github.com/user-attachments/assets/d44c06d5-ce6f-4fc1-84c5-f93cfa04735b)
 
 ***
 
  - Run the following commands on Router 0...
 
-**Router>enable**
-**Router#configure terminal**
-**Router(config)#hostname R0**
-**R0(config)#interface fastethernet 0/0**
-**R0(config-if)#ip address 30.0.0.1 255.0.0.0**
-**R0(config-if)#no shutdown**
-**R0(config-if)#exit**
-**R0(config)#interface serial 0/0/0**
-**R0(config-if)#ip address 20.0.0.1 255.0.0.0**
-**R0(config-if)#clock rate 64000**
-**R0(config-if)#bandwidth 64**
-**R0(config-if)#no shutdown**
-**R0(config-if)#exit**
+![image](https://github.com/user-attachments/assets/a951dbb3-8424-4890-a092-d95318f80494)
 
 ***
 
  - From here we can create routes on each of the routers!
  - On R1...
 
-**R1(config)#ip route 30.0.0.0 255.0.0.0 20.0.0.1**
+![image](https://github.com/user-attachments/assets/672b38a5-c8cb-42aa-ba4f-51e098f95757)
 
- - On R2...
+ - On R0...
 
-**R0(config)#ip route 50.0.0.0 255.0.0.0 20.0.0.2**
+![image](https://github.com/user-attachments/assets/3a66228a-1c3e-4754-b638-a0b48e8d7e2c)
 
 ***
 
@@ -61,13 +39,9 @@
  - Inside vs Outside refer to the physical location of the real owner of the address in question
  - I ran the following commands on R1...
 
-**R1(config)#interface fastEthernet 0/0**
-**R1(config-if)#ip nat inside**
-**R1(config-if)#exit**
-**R1(config)#interface serial 0/0/0**
-**R1(config-if)#ip nat outside**
-**R1(config-if)#exit**
-**R1(config)#ip nat inside source static 10.0.0.2 50.0.0.1**
+![image](https://github.com/user-attachments/assets/68bdb126-d615-4791-8396-d81026b355fe)
+
+![image](https://github.com/user-attachments/assets/fb8f1008-f2ae-4377-a447-80a739afc635)
 
 ***
 
